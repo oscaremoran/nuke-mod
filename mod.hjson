@@ -1,0 +1,8 @@
+name: fission
+displayName: Fission
+author: Oscar Moran
+description: "A uranium enrichment chain and the weapons it feeds: a strategic missile silo, fissile shells for the Ripple, a one-way bomber and an emplaced charge. Everything it kills leaves fallout behind."
+version: 1.0
+minGameVersion: 159
+main: fission.FissionMod
+hidden: false

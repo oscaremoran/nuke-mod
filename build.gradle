@@ -1,0 +1,49 @@
+// Optional Gradle build. ./build.sh does the same thing without needing Gradle
+// installed; this exists so the project opens cleanly in an IDE.
+plugins{
+    id 'java'
+}
+
+version '1.0'
+ext{
+    mindustryVersion = 'v159.7'
+}
+
+repositories{
+    mavenCentral()
+    maven{ url 'https://jitpack.io' }
+}
+
+dependencies{
+    compileOnly "com.github.Anuken.Arc:arc-core:$mindustryVersion"
+    compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
+}
+
+sourceSets{
+    main{
+        java.srcDirs = ['src']
+        resources.srcDirs = ['assets']
+    }
+}
+
+java{
+    sourceCompatibility = 17
+    targetCompatibility = 17
+}
+
+tasks.register('generateSprites', Exec){
+    commandLine 'python3', "$projectDir/tools/gen_sprites.py"
+}
+
+jar{
+    dependsOn 'generateSprites'
+    archiveFileName = 'Fission.jar'
+    from(projectDir){ include 'mod.hjson' }
+    from('assets'){ into '' }
+}
+
+tasks.register('install', Copy){
+    dependsOn 'jar'
+    from "$buildDir/libs/Fission.jar"
+    into "${System.getProperty('user.home')}/Library/Application Support/Mindustry/mods"
+}
